@@ -54,8 +54,10 @@ function App() {
         title="Sides"
         subtitle="Desserts & Sides"
         desserts={sides}
-        
+        addToCart={addToCart}
+        cart={cart}
         />
+
 
         <Footer />
 
@@ -68,7 +70,7 @@ function App() {
 function Header({totalItems, onCartClick}) {
   return (
     <div className="header">
-        <h1>Sorfina's pizza co.</h1>
+        <h1>Fah's pizza co.</h1>
 
         <div className="cart-icon" onClick={onCartClick}>
           <span>{totalItems}</span>
@@ -155,50 +157,50 @@ function Cart({cart}) {
 
 const pizzaList = [
   {
-    name: "Chessy Pizza",
-    description: "Ingredients: Tomato, mozzarella and ricotta cheese",
+    name: "Triple Cheese Bliss",
+    description: "A gooey, cheesy delight topped with rich mozzarella and creamy ricotta on a classic tomato base.",
     price: "10",
     image: "chessy.jpg"
   },
   {
-    name: "Pepperoni Pizza",
-    description: "Ingredients: Tomato sauce, mozzarella and pepperoni",
+    name: "Pepperoni Supreme",
+    description: "A classic favorite featuring zesty pepperoni slices, melted mozzarella, and savory tomato sauce.",
     price: "12",
     image: "pepperoni.jpg"
   },
   {
-    name: "Hawaiian Pizza",
-    description: "Ingredients: Tomato sauce, mozzarella and pineapple",
+    name: "Sunny Ham Classic",
+    description: "A sweet and savory classic topped with juicy pineapple and smoky ham for the perfect tropical twist - Tomato sauce, Mozzarella cheese, Pineapple chunkc, Ham slices",
     price: "15",
     image: "hawaiian.jpg"
   },
   {
-    name: "Olives Pizza",
-    description: "Ingredients: Tomato sauce, mozzarella and olives",
+    name: "Black Olives Classic",
+    description: "A flavorful, Mediterranean-style pizza loaded with briny black olives and melty mozzarella for a simple yet bold taste - Tomato suace, Mozarellacheese, Black olives",
     price: "14",
     image: "olive.jpg"
   },
   {
-    name: "Chicken Pizza",
-    description: "Ingredients: Tomato sauce, mozzarella and chicken",
+    name: "Golden Grilled Chicken",
+    description: "A hearty favorite topped with tender seasoned chicken and rich, melty cheese for a satisfying and flavorful bite - Tomato sauce, Mozarella cheese, Grilled chicken, Onions, Bell peppers",
     price: "11",
     image: "chicken.jpg"
   },
   {
-    name: "Mushroom Pizza",
-    description: "Ingredients: Tomato sauce, mozzarella and chicken",
+    name: "Mushroom Lovers' Slice",
+    description: "A rich and earthy classic topped with sautéed mushrooms and creamy melted cheese - Tomato sauce, Mozarella cheese, Fresh mushroom",
     price: "11",
     image: "mushroom.jpg"
   },
   {
-    name: "Margherita Pizza",
-    description: "Ingredients: Tomato sauce, mozzarella and chicken",
+    name: "Classic Italin Margherita",
+    description: "A simple Italian favorite featuring fresh basil, rich tomato sauce, and mozzarella for a clean, timeless flavor - Tomato sauce, Fresh mozarella, Basil leaves, Olive oil",
     price: "11",
     image: "margherita.jpg"
   },
   {
-    name: "Seafood Pizza",
-    description: "Ingredients: Tomato sauce, mozzarella and chicken",
+    name: "Marine Delight",
+    description: "A coastal delight loaded with succulent seafood and herbs for a fresh ocean-inspired taste - White garlic sauce, Mozarella cheese, Shrimps, Clams, Garlic",
     price: "11",
     image: "seafood.jpg"
   }
@@ -206,44 +208,54 @@ const pizzaList = [
 
 const thinpizza = [
   {
-    name: "Our Menu",
-    description: "Authentic Italian Pizza",
-    price: "24",
+    name: "Cheese Crisp Delight",
+    description: "A crispy thin base covered with an extra layer of gooey, stretchy cheese for pure cheesy satisfaction.",
+    price: "20",
     image: "thinchessy.jpg"
   }, 
   {
-    name: "Chef's Specials",
-    description: "Try our exclusive recipes",
-    price: "34",
+    name: "Crispy Chicken Classic",
+    description: "A light and crispy crust topped with tender chicken and melty cheese for a flavorful, satisfying bite.",
+    price: "20",
     image: "thinchicken.png"
   },
   {
-    name: "Chef's Specials",
-    description: "Try our exclusive recipes",
-    price: "34",
+    name: "Smoky Crispy BBQ",
+    description: "A smoky and sweet favorite with BBQ sauce, juicy chicken, and a crisp thin crust.",
+    price: "22",
     image: "thinbbq.jpg"
   }
 ]
 
 
-function Sides ({name, price, image, description}) {
+function Sides ({name, price, image, description, addToCart, cart}) {
+  const quantity = cart[name]?.quantity || 0;
+
   return (
     <div className="dessert-card-container">
         <img src={image} alt={name} className="dessert-image"/>
 
-          <div className="dessert-background">
-            <div className="dessert-content">
-                <h3 className="dessert-name">{name}</h3>
-                <p className="dessert-description">{description}</p>
-                <p className="dessert-price">${price}</p>
-            </div>
+        <div className="dessert-background">
+          <div className="dessert-content">
+              <h3 className="dessert-name">{name}</h3>
+              <p className="dessert-description">{description}</p>
+              <p className="dessert-price">${price}</p>
 
+              {/* ADD BUTTON */}
+              <button className="add-btn" onClick={() => addToCart({ name, price, image })}>
+                +
+              </button>
+
+              {/* SHOW QUANTITY LIKE PIZZA */}
+              {quantity > 0 && <p className="dessert-qty">Quantity: {quantity}</p>}
           </div>
+        </div>
     </div>
   );
 }
 
-function SidesData ({ title, subtitle, desserts }) {
+
+function SidesData ({ title, subtitle, desserts, addToCart, cart }) {
   return (
     <section style={{ margin: "60px 0" }}>
       <div className="menu">
@@ -259,30 +271,32 @@ function SidesData ({ title, subtitle, desserts }) {
           name={side.name}
           description={side.description}
           price={side.price}
+          addToCart={addToCart}
+          cart={cart}
         />
       ))}
     </div>
     </section>
-    
   );
 }
+
 
 const sides = [
   {
     name: "Strawberry nutty",
-    description: "Strawberry, Nutella, Mashmellow",
+    description: "Fresh strawberries layered with creamy Nutella and topped with fluffy marshmallows for a sweet indulgence.",
     price: "11.50",
     image: "nutella.jpg"
   }, 
   {
     name: "Chessy sticks",
-    description: "Cheese sticks coated with breadcrumbs. 5 pieces",
+    description: "Golden, crispy cheese sticks coated in a crunchy breadcrumb crust. Served in a set of 5 for the perfect snack.",
     price: "8.50",
     image: "sticks.jpg"
   },
   {
     name: "Honey chicken wings",
-    description: "8 pieces",
+    description: "Juicy chicken wings glazed with sweet and savory honey sauce. 8 pieces of finger-licking goodness.",
     price: "10",
     image: "wings.jpg"
   }

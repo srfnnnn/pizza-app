@@ -71,10 +71,11 @@ body {
 /* *************** */
 .pizza-card-container {
   width: 280px;
-  height: 380px;
+  height: 440px;
   position: relative;
-  overflow: hidden; 
+  overflow: visible; 
   margin-top: 30px;  
+  padding-bottom: 20px;
   
   
 }
@@ -136,10 +137,11 @@ body {
 
 .dessert-card-container {
   width: 280px;
-  height: 380px;
+  height: 430px;
   position: relative;
-  overflow: hidden; 
-  margin-top: 30px;  
+  overflow: visible; 
+  margin-top: 30px; 
+  padding-bottom: 40px; 
   
   
 }
@@ -214,13 +216,8 @@ body {
 }
 
 .cart-count {
-  background-color: rgb(193, 221, 110);
   color: black;
-  border-radius: 100%;
-  margin-left: 10px; 
-  margin-bottom: 10px;
   font-weight: bold;
-  padding: 5px 12px;
 }
 
 .add-btn {
@@ -263,6 +260,7 @@ body {
 .footer {
   font-size: 1.4rem;
   text-align: center;
+  margin-top: 80px;
 }
 
 /*
